@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starter Website</title>
+  <meta name="description" content="A clean, responsive single-file HTML website template." />
+  <style>
+    /* ========= CSS RESET ========= */
+    *,*::before,*::after{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    img,svg,video,canvas{display:block;max-width:100%}
+    input,button,textarea,select{font:inherit}
+
+    /* ========= THEME ========= */
+    :root{
+      --bg: #0b0d12;
+      --panel: #12151d;
+      --text: #e6e8ef;
+      --muted: #a9afbf;
+      --brand: #6e7cff;
+      --brand-2: #00d4ff;
+      --ring: rgba(110, 124, 255, .35);
+      --success: #28c76f;
+      --warning: #ff9f43;
+      --danger: #ea5455;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --container: 1100px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg:#f7f8fc;--panel:#ffffff;--text:#171923;--muted:#5b6275;--ring:rgba(110,124,255,.25);--shadow:0 10px 25px rgba(10,10,40,.08)
+      }
+    }
+
+    body{background:radial-gradient(1200px 600px at 10% -10%,rgba(110,124,255,.15),transparent),radial-gradient(1200px 600px at 90% 10%,rgba(0,212,255,.15),transparent),var(--bg);color:var(--text);font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Helvetica Neue', Arial, 'Apple Color Emoji','Segoe UI Emoji';}
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--container);margin-inline:auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;font-weight:600;border:none;box-shadow:var(--shadow);transition:transform .15s ease,filter .15s ease}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15)}
+
+    /* ========= NAV ========= */
+    header{position:sticky;top:0;z-index:50;background:rgba(18,21,29,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 0 0 4px var(--ring)}
+    nav ul{list-style:none;display:flex;gap:18px;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted)}
+    nav a:hover,nav a.active{color:var(--text);background:rgba(255,255,255,.06)}
+    .menu-btn{display:none;background:transparent;border:0;color:var(--text);}
+
+    @media (max-width: 820px){
+      nav ul{position:fixed;inset:64px 0 auto 0;background:var(--panel);border-bottom:1px solid rgba(255,255,255,.08);padding:16px 20px;display:none;flex-direction:column}
+      nav ul.open{display:flex}
+      .menu-btn{display:inline-flex;padding:8px}
+    }
+
+    /* ========= HERO ========= */
+    .hero{padding:90px 0 70px;position:relative;overflow:hidden}
+    .title{font-size:clamp(28px,4.4vw,54px);line-height:1.05;margin:0 0 14px}
+    .lead{color:var(--muted);font-size:clamp(15px,2.2vw,18px);max-width:800px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .hero-visual{position:absolute;inset:auto -20% -40% auto;opacity:.25;filter:blur(40px);pointer-events:none}
+
+    /* ========= SECTIONS ========= */
+    section{padding:70px 0}
+    .section-title{font-size:28px;margin:0 0 18px}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.08);padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+
+    .icon{width:28px;height:28px;display:inline-grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 20px var(--ring)}
+    .icon svg{width:18px;height:18px;fill:white}
+
+    /* ========= GALLERY ========= */
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .gallery img{border-radius:14px;height:220px;object-fit:cover;width:100%}
+    .span-6{grid-column:span 6}
+    .span-3{grid-column:span 3}
+    @media (max-width:820px){.span-6,.span-3{grid-column:span 12}}
+
+    /* ========= CONTACT ========= */
+    form{display:grid;gap:12px}
+    .input{display:flex;flex-direction:column;gap:8px}
+    .input input,.input textarea{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text)}
+    .input input:focus,.input textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 6px var(--ring)}
+    .note{font-size:14px;color:var(--muted)}
+
+    /* ========= FOOTER ========= */
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+    .footer-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+    @media (max-width:640px){.footer-grid{grid-template-columns:1fr}}
+
+    /* ========= SMALL ANIMS ========= */
+    .fade-up{opacity:0;transform:translateY(12px);animation:fadeUp .6s ease forwards}
+    .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <!-- ======== HEADER ======== -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <a href="#home" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Brand</span>
+      </a>
+      <button class="menu-btn" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav>
+        <ul id="mobile-menu">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======== HERO ======== -->
+  <main id="home" class="hero">
+    <div class="container">
+      <h1 class="title fade-up">Build a beautiful website in minutes</h1>
+      <p class="lead fade-up delay-1">This starter template is a single HTML file with modern, responsive design patterns. Customize the copy, swap the images, and you’re ready to launch.</p>
+      <div class="cta fade-up delay-2">
+        <a class="btn" href="#features">Explore Features</a>
+        <a class="btn secondary" href="#contact">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg width="900" height="600" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--brand)"/>
+            <stop offset="100%" stop-color="var(--brand-2)"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#g)">
+          <circle cx="120" cy="120" r="120" opacity="0.8"/>
+          <circle cx="480" cy="220" r="180" opacity="0.5"/>
+          <circle cx="760" cy="120" r="100" opacity="0.6"/>
+          <circle cx="700" cy="440" r="160" opacity="0.45"/>
+          <circle cx="240" cy="420" r="140" opacity="0.55"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <!-- ======== FEATURES ======== -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Features</h2>
+      <p class="muted" style="margin-bottom:18px">Everything you need to kickstart a modern website.</p>
+      <div class="grid cols-3">
+        <div class="card fade-up">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4zm0 0v16l4-4h12"/></svg>
+          </span>
+          <h3>Responsive Layout</h3>
+          <p>Mobile-first grid, accessible navigation, and fluid typography that looks great on any device.</p>
+        </div>
+        <div class="card fade-up delay-1">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2.5 7L12 16l-7 4 2.5-7L2 9h7z"/></svg>
+          </span>
+          <h3>Clean Aesthetics</h3>
+          <p>Soft shadows, rounded corners, and tasteful gradients give a premium feel without heavy frameworks.</p>
+        </div>
+        <div class="card fade-up delay-2">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </span>
+          <h3>Single File</h3>
+          <p>HTML, CSS, and a dash of JavaScript in one file. Easy to copy, paste, and deploy anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== GALLERY ======== -->
+  <section id="gallery" aria-label="Gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <p class="muted" style="margin-bottom:18px">Swap these placeholders with your own images.</p>
+      <div class="gallery">
+        <img class="span-6" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop" alt="Team collaborating at a table">
+        <img class="span-3" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="Laptop on a desk with code on screen">
+        <img class="span-3" src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1400&auto=format&fit=crop" alt="Abstract shapes and colors">
+        <img class="span-3" src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?q=80&w=1400&auto=format&fit=crop" alt="Modern office interior">
+        <img class="span-6" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop" alt="People giving a presentation">
+        <img class="span-3" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop" alt="Hands typing on keyboard">
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CONTACT ======== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in touch</h2>
+      <p class="muted" style="margin-bottom:18px">Send us a message—no backend required (demo only).</p>
+      <div class="grid cols-2">
+        <form id="contact-form" class="card" novalidate>
+          <div class="input">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="input">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="input">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="How can we help?" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send Message</button>
+          <p class="note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+        <div class="card" aria-label="Contact details">
+          <h3>Visit us</h3>
+          <p>123 Modern Ave, Web City</p>
+          <h3 style="margin-top:18px">Email</h3>
+          <p>hello@example.com</p>
+          <h3 style="margin-top:18px">Follow</h3>
+          <p>
+            <a href="#" aria-label="Twitter" title="Twitter">Twitter</a> ·
+            <a href="#" aria-label="Instagram" title="Instagram">Instagram</a> ·
+            <a href="#" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> Brand. All rights reserved.</div>
+      <div style="justify-self:end">Built with ♥ using vanilla HTML/CSS/JS</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Close menu on link click (mobile)
+    menu?.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') menu.classList.remove('open');
+    });
+
+    // Simple form handling (demo only)
+    const form = document.getElementById('contact-form');
+    const note = document.getElementById('form-note');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        note.textContent = 'Please fill in all required fields correctly.';
+        note.style.color = 'var(--warning)';
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      note.textContent = `Thanks, ${data.name}! Your message has been captured (demo).`;
+      note.style.color = 'var(--success)';
+      form.reset();
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
